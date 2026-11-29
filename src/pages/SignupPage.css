@@ -1,0 +1,44 @@
+
+.signup-page {
+  padding-top: 85px;
+}
+
+.signup-card {
+  max-width: 480px;
+  padding-top: 30px;
+  padding-bottom: 28px;
+}
+
+.signup-card .auth-card-heading h1 {
+  margin-top: 9px;
+}
+
+.signup-card .auth-card-heading p {
+  margin-bottom: 19px;
+}
+
+.signup-card .auth-form {
+  gap: 8px;
+}
+
+.signup-card .auth-form input:not([type="checkbox"]) {
+  height: 44px;
+}
+
+.signup-card .auth-submit-btn {
+  margin-top: 13px;
+}
+
+@media (max-width: 600px) {
+  .signup-page {
+    padding-top: 82px;
+  }
+
+  .signup-card {
+    padding: 24px 19px;
+  }
+
+  .signup-card .auth-card-heading h1 {
+    font-size: 23px;
+  }
+}

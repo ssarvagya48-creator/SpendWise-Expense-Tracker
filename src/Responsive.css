@@ -1,0 +1,373 @@
+
+/* Global responsive settings */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  :is(
+    .dashboard-page,
+    .transactions-page,
+    .budgets-page,
+    .reports-page,
+    .savings-page
+  ) {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Mobile sidebar */
+  :is(
+    .dashboard-page,
+    .transactions-page,
+    .budgets-page,
+    .reports-page,
+    .savings-page
+  ) > .sidebar-container {
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+    width: 245px !important;
+    min-width: 245px !important;
+    height: 100dvh !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #0a2034;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.28);
+  }
+
+  :is(
+    .dashboard-page,
+    .transactions-page,
+    .budgets-page,
+    .reports-page,
+    .savings-page
+  ) > .sidebar-container.sidebar-visible {
+    transform: translateX(0);
+    width: 245px !important;
+    min-width: 245px !important;
+  }
+
+  :is(
+    .dashboard-page,
+    .transactions-page,
+    .budgets-page,
+    .reports-page,
+    .savings-page
+  ) > .sidebar-container.sidebar-hidden {
+    transform: translateX(-105%);
+    width: 245px !important;
+    min-width: 245px !important;
+  }
+
+  /* Main content */
+  :is(
+    .dashboard-main,
+    .transactions-main,
+    .budgets-main,
+    .reports-main,
+    .savings-main
+  ) {
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0 !important;
+    height: 100dvh !important;
+    padding: 18px 15px 28px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Page headings */
+  :is(
+    .dashboard-header,
+    .transactions-header,
+    .budgets-header,
+    .reports-header,
+    .savings-header
+  ) {
+    min-width: 0;
+    flex-wrap: wrap;
+    padding-top: 52px;
+    gap: 12px;
+  }
+
+  /* Sidebar toggle */
+  :is(
+    .dashboard-sidebar-toggle,
+    .transactions-sidebar-toggle,
+    .budget-menu-btn,
+    .reports-menu-btn,
+    .savings-menu-btn
+  ) {
+    position: fixed !important;
+    top: 12px;
+    left: 12px;
+    z-index: 1101;
+    min-width: 42px;
+    min-height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px #0003;
+  }
+
+  /* Move toggle when sidebar is open */
+  :is(
+    .dashboard-page,
+    .transactions-page,
+    .budgets-page,
+    .reports-page,
+    .savings-page
+  ):has(.sidebar-visible)
+  :is(
+    .dashboard-sidebar-toggle,
+    .transactions-sidebar-toggle,
+    .budget-menu-btn,
+    .reports-menu-btn,
+    .savings-menu-btn
+  ) {
+    left: 255px;
+  }
+
+  /* Summary cards */
+  :is(
+    .dashboard-summary,
+    .budget-summary,
+    .reports-summary,
+    .savings-summary
+  ) {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  :is(
+    .dashboard-summary,
+    .budget-summary,
+    .reports-summary,
+    .savings-summary
+  ) > * {
+    min-width: 0;
+  }
+
+  /* Content grids */
+  :is(
+    .reports-content-grid,
+    .budget-list,
+    .savings-goals-grid
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(
+    .budget-form-grid,
+    .savings-form-grid
+  ) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(
+    .dashboard-panel,
+    .budget-form-card,
+    .budget-card,
+    .report-panel,
+    .savings-form-card,
+    .savings-goal-card
+  ) {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  /* Transaction table */
+  :is(
+    .transaction-table-wrapper,
+    .table-responsive
+  ) {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :is(
+    .transaction-table,
+    .transactions-table
+  ) {
+    min-width: 620px;
+  }
+
+  :is(
+    .transactions-toolbar,
+    .transactions-filters,
+    .budget-card-top,
+    .savings-goal-top
+  ) {
+    flex-wrap: wrap;
+  }
+
+  :is(
+    .transactions-main,
+    .budgets-main,
+    .reports-main,
+    .savings-main
+  ) input,
+  :is(
+    .transactions-main,
+    .budgets-main,
+    .reports-main,
+    .savings-main
+  ) select {
+    min-width: 0;
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 900px) {
+  :is(
+    .dashboard-summary,
+    .budget-summary,
+    .reports-summary,
+    .savings-summary
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(
+    .reports-content-grid,
+    .budget-list,
+    .savings-goals-grid
+  ) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar content on mobile */
+@media (max-width: 600px) {
+  .app-sidebar {
+    width: 245px !important;
+    min-width: 245px !important;
+    height: 100%;
+    min-height: 100%;
+    padding: 22px 15px !important;
+  }
+
+  .app-sidebar .sidebar-menu {
+    display: flex;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+
+  .app-sidebar .sidebar-link {
+    padding: 12px !important;
+    font-size: 14px !important;
+    gap: 12px !important;
+  }
+
+  .app-sidebar .sidebar-section-title {
+    display: block !important;
+  }
+
+  .app-sidebar .sidebar-bottom {
+    display: flex !important;
+    margin-top: auto;
+  }
+
+  /* Login and Signup */
+  .login-page,
+  .signup-page {
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: hidden;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-header,
+  .signup-header {
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .login-layout,
+  .signup-layout {
+    width: 100%;
+    max-width: 100%;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px;
+  }
+
+  .login-intro,
+  .signup-intro {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .login-card,
+  .signup-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .login-card input,
+  .signup-card input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .login-options {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .login-page-footer,
+  .signup-footer {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-page:has(.sidebar-visible) .dashboard-sidebar-toggle,
+  .transactions-page:has(.sidebar-visible) .transactions-sidebar-toggle {
+    left: 255px;
+  }
+}
