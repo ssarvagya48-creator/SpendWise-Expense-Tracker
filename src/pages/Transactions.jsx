@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import "./Transactions.css";
 
-const API_URL = "http://localhost:5000/api/transactions";
+const API_URL =
+  "http://localhost:5000/api/transactions";
 
 // Get JWT token from localStorage or sessionStorage
 const getAuthToken = () =>
@@ -115,12 +116,7 @@ function Transactions() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      !form.name.trim() ||
-      !form.category ||
-      !form.amount ||
-      !form.date
-    ) {
+    if (!form.name.trim() || !form.category || !form.amount || !form.date) {
       alert("Please fill all fields.");
       return;
     }
@@ -148,9 +144,7 @@ function Transactions() {
       }
 
       const response = await fetch(
-        editingId !== null
-          ? `${API_URL}/${editingId}`
-          : API_URL,
+        editingId !== null ? `${API_URL}/${editingId}` : API_URL,
         {
           method: editingId !== null ? "PUT" : "POST",
           headers: {
@@ -158,21 +152,19 @@ function Transactions() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(transactionData),
-        }
+        },
       );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Transaction operation failed"
-        );
+        throw new Error(result.message || "Transaction operation failed");
       }
 
       alert(
         editingId !== null
           ? "Transaction updated successfully!"
-          : "Transaction added successfully!"
+          : "Transaction added successfully!",
       );
 
       resetForm();
@@ -201,11 +193,7 @@ function Transactions() {
 
   // Delete transaction from MySQL
   const handleDelete = async (id) => {
-    if (
-      !window.confirm(
-        "Are you sure you want to delete this transaction?"
-      )
-    ) {
+    if (!window.confirm("Are you sure you want to delete this transaction?")) {
       return;
     }
 
@@ -248,8 +236,7 @@ function Transactions() {
       item.name.toLowerCase().includes(search.toLowerCase()) ||
       item.category.toLowerCase().includes(search.toLowerCase());
 
-    const matchesFilter =
-      filter === "all" || item.type === filter;
+    const matchesFilter = filter === "all" || item.type === filter;
 
     return matchesSearch && matchesFilter;
   });
@@ -257,9 +244,7 @@ function Transactions() {
   return (
     <div className="transactions-page">
       <div
-        className={`sidebar-container ${
-          sidebarOpen ? "sidebar-visible" : ""
-        }`}
+        className={`sidebar-container ${sidebarOpen ? "sidebar-visible" : ""}`}
       >
         <Sidebar />
       </div>
@@ -283,9 +268,7 @@ function Transactions() {
           </button>
 
           <div>
-            <p className="transactions-eyebrow">
-              MONEY MANAGEMENT
-            </p>
+            <p className="transactions-eyebrow">MONEY MANAGEMENT</p>
 
             <h1>Transactions</h1>
 
@@ -320,30 +303,20 @@ function Transactions() {
           </div>
         </section>
 
-        <section
-          className="transaction-form-card"
-          ref={transactionFormRef}
-        >
+        <section className="transaction-form-card" ref={transactionFormRef}>
           <div className="transaction-section-heading">
             <div>
               <h2>
-                {editingId !== null
-                  ? "Edit Transaction"
-                  : "Add Transaction"}
+                {editingId !== null ? "Edit Transaction" : "Add Transaction"}
               </h2>
 
               <p>Enter the details of your transaction below.</p>
             </div>
           </div>
 
-          <form
-            className="transaction-form"
-            onSubmit={handleSubmit}
-          >
+          <form className="transaction-form" onSubmit={handleSubmit}>
             <div className="transaction-field">
-              <label htmlFor="transaction-name">
-                Transaction Name
-              </label>
+              <label htmlFor="transaction-name">Transaction Name</label>
 
               <input
                 id="transaction-name"
@@ -355,9 +328,7 @@ function Transactions() {
             </div>
 
             <div className="transaction-field">
-              <label htmlFor="transaction-category">
-                Category
-              </label>
+              <label htmlFor="transaction-category">Category</label>
 
               <select
                 id="transaction-category"
@@ -379,9 +350,7 @@ function Transactions() {
             </div>
 
             <div className="transaction-field">
-              <label htmlFor="transaction-amount">
-                Amount (₹)
-              </label>
+              <label htmlFor="transaction-amount">Amount (₹)</label>
 
               <input
                 id="transaction-amount"
@@ -408,9 +377,7 @@ function Transactions() {
             </div>
 
             <div className="transaction-field">
-              <label htmlFor="transaction-type">
-                Transaction Type
-              </label>
+              <label htmlFor="transaction-type">Transaction Type</label>
 
               <select
                 id="transaction-type"
@@ -432,8 +399,8 @@ function Transactions() {
                 {saving
                   ? "Please wait..."
                   : editingId !== null
-                  ? "Update Transaction"
-                  : "Add Transaction"}
+                    ? "Update Transaction"
+                    : "Add Transaction"}
               </button>
 
               {editingId !== null && (
@@ -500,10 +467,7 @@ function Transactions() {
               </p>
 
               {transactions.length === 0 && (
-                <button
-                  type="button"
-                  onClick={scrollToTransactionForm}
-                >
+                <button type="button" onClick={scrollToTransactionForm}>
                   Add your first transaction
                 </button>
               )}
@@ -530,9 +494,7 @@ function Transactions() {
                       <td>{item.date}</td>
 
                       <td>
-                        <span
-                          className={`transaction-type-badge ${item.type}`}
-                        >
+                        <span className={`transaction-type-badge ${item.type}`}>
                           {item.type}
                         </span>
                       </td>
@@ -574,9 +536,7 @@ function Transactions() {
         </section>
 
         <div className="transactions-bottom-link">
-          <Link to="/dashboard">
-            ← Back to Dashboard
-          </Link>
+          <Link to="/dashboard">← Back to Dashboard</Link>
         </div>
       </main>
     </div>

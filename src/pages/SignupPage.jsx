@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./SignupPage.css";
@@ -61,7 +60,7 @@ function SignupPage() {
             email: form.email.trim(),
             password: form.password,
           }),
-        }
+        },
       );
 
       const data = await response.json();
@@ -88,7 +87,9 @@ function SignupPage() {
 
       <Link to="/" className="auth-brand">
         <span className="auth-brand-icon">S</span>
-        <span>Spend<span>Wise</span></span>
+        <span>
+          Spend<span>Wise</span>
+        </span>
       </Link>
 
       <section className="auth-card signup-card">
@@ -158,11 +159,7 @@ function SignupPage() {
             required
           />
 
-          <button
-            type="submit"
-            className="auth-submit-btn"
-            disabled={loading}
-          >
+          <button type="submit" className="auth-submit-btn" disabled={loading}>
             {loading ? "Creating account..." : "Create account"}
           </button>
         </form>

@@ -52,10 +52,8 @@ function LoginPage() {
         throw new Error(data.message || "Login failed");
       }
 
-      // Save token and user information
       const storage = remember ? localStorage : sessionStorage;
 
-      // Remove old login information
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       sessionStorage.removeItem("token");
@@ -67,7 +65,6 @@ function LoginPage() {
       alert(`Welcome back, ${data.user.name}!`);
 
       navigate("/dashboard");
-
     } catch (error) {
       console.error("Login Error:", error);
       alert(error.message || "Unable to login. Please try again.");
@@ -83,7 +80,9 @@ function LoginPage() {
 
       <Link to="/" className="auth-brand">
         <span className="auth-brand-icon">S</span>
-        <span>Spend<span>Wise</span></span>
+        <span>
+          Spend<span>Wise</span>
+        </span>
       </Link>
 
       <section className="auth-card">
@@ -94,7 +93,6 @@ function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
-
           <label htmlFor="login-email">Email address</label>
 
           <input
@@ -143,14 +141,9 @@ function LoginPage() {
             <span>Remember me</span>
           </label>
 
-          <button
-            type="submit"
-            className="auth-submit-btn"
-            disabled={loading}
-          >
+          <button type="submit" className="auth-submit-btn" disabled={loading}>
             {loading ? "Please wait..." : "Login to your account"}
           </button>
-
         </form>
 
         <p className="auth-switch-text">

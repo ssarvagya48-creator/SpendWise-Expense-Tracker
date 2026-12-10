@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import "./Budgets.css";
 
-const API_URL = "http://localhost:5000/api/budgets";
+const API_URL =
+  "http://localhost:5000/api/budgets";
 
 // Get authentication token
 const getAuthToken = () =>
@@ -63,15 +64,9 @@ function Budgets() {
   }, []);
 
   // Calculate summary
-  const totalLimit = budgets.reduce(
-    (sum, item) => sum + Number(item.limit),
-    0
-  );
+  const totalLimit = budgets.reduce((sum, item) => sum + Number(item.limit), 0);
 
-  const totalSpent = budgets.reduce(
-    (sum, item) => sum + Number(item.spent),
-    0
-  );
+  const totalSpent = budgets.reduce((sum, item) => sum + Number(item.spent), 0);
 
   const remaining = totalLimit - totalSpent;
 
@@ -94,11 +89,7 @@ function Budgets() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      !form.category.trim() ||
-      form.limit === "" ||
-      form.spent === ""
-    ) {
+    if (!form.category.trim() || form.limit === "" || form.spent === "") {
       alert("Please fill all fields.");
       return;
     }
@@ -129,9 +120,7 @@ function Budgets() {
       }
 
       const response = await fetch(
-        editingId !== null
-          ? `${API_URL}/${editingId}`
-          : API_URL,
+        editingId !== null ? `${API_URL}/${editingId}` : API_URL,
         {
           method: editingId !== null ? "PUT" : "POST",
           headers: {
@@ -139,7 +128,7 @@ function Budgets() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(budgetData),
-        }
+        },
       );
 
       const result = await response.json();
@@ -151,7 +140,7 @@ function Budgets() {
       alert(
         editingId !== null
           ? "Budget updated successfully!"
-          : "Budget added successfully!"
+          : "Budget added successfully!",
       );
 
       resetForm();
@@ -223,12 +212,9 @@ function Budgets() {
 
   return (
     <div className="budgets-page">
-
       {/* Sidebar */}
       <div
-        className={`sidebar-container ${
-          sidebarOpen ? "sidebar-visible" : ""
-        }`}
+        className={`sidebar-container ${sidebarOpen ? "sidebar-visible" : ""}`}
       >
         <Sidebar />
       </div>
@@ -241,7 +227,6 @@ function Budgets() {
       )}
 
       <main className="budgets-main">
-
         {/* Header */}
         <header className="budgets-header">
           <button
@@ -252,9 +237,7 @@ function Budgets() {
           </button>
 
           <div>
-            <p className="budgets-eyebrow">
-              FINANCIAL PLANNING
-            </p>
+            <p className="budgets-eyebrow">FINANCIAL PLANNING</p>
 
             <h1>Budgets</h1>
 
@@ -266,7 +249,6 @@ function Budgets() {
 
         {/* Summary Cards */}
         <section className="budget-summary">
-
           <div className="budget-summary-card">
             <span>Total Budget</span>
             <h2>{formatCurrency(totalLimit)}</h2>
@@ -281,24 +263,17 @@ function Budgets() {
             <span>Remaining</span>
             <h2>{formatCurrency(remaining)}</h2>
           </div>
-
         </section>
 
         {/* Budget Content */}
         <section className="budget-content">
-
           {/* Budget Form */}
           <div className="budget-form-card">
-            <h2>
-              {editingId !== null ? "Edit Budget" : "Create Budget"}
-            </h2>
+            <h2>{editingId !== null ? "Edit Budget" : "Create Budget"}</h2>
 
-            <p>
-              Add a category and set its monthly spending limit.
-            </p>
+            <p>Add a category and set its monthly spending limit.</p>
 
             <form onSubmit={handleSubmit}>
-
               <label>Category</label>
 
               <input
@@ -340,8 +315,8 @@ function Budgets() {
                 {saving
                   ? "Please wait..."
                   : editingId !== null
-                  ? "Update Budget"
-                  : "Add Budget"}
+                    ? "Update Budget"
+                    : "Add Budget"}
               </button>
 
               {editingId !== null && (
@@ -353,13 +328,11 @@ function Budgets() {
                   Cancel Edit
                 </button>
               )}
-
             </form>
           </div>
 
           {/* Budget List */}
           <div className="budget-list-card">
-
             <div className="budget-list-heading">
               <div>
                 <h2>Your Budgets</h2>
@@ -379,29 +352,23 @@ function Budgets() {
 
                 <h3>No budgets yet</h3>
 
-                <p>
-                  Create your first budget to start tracking spending.
-                </p>
+                <p>Create your first budget to start tracking spending.</p>
               </div>
             ) : (
               <div className="budget-items">
-
                 {budgets.map((item) => {
                   const percentage =
                     Number(item.limit) > 0
                       ? Math.min(
-                          (Number(item.spent) /
-                            Number(item.limit)) * 100,
-                          100
+                          (Number(item.spent) / Number(item.limit)) * 100,
+                          100,
                         )
                       : 0;
 
-                  const overBudget =
-                    Number(item.spent) > Number(item.limit);
+                  const overBudget = Number(item.spent) > Number(item.limit);
 
                   return (
                     <div className="budget-item" key={item.id}>
-
                       <div className="budget-item-top">
                         <div>
                           <h3>{item.category}</h3>
@@ -413,15 +380,9 @@ function Budgets() {
                         </div>
 
                         <div className="budget-item-actions">
-                          <button
-                            onClick={() => handleEdit(item)}
-                          >
-                            Edit
-                          </button>
+                          <button onClick={() => handleEdit(item)}>Edit</button>
 
-                          <button
-                            onClick={() => handleDelete(item.id)}
-                          >
+                          <button onClick={() => handleDelete(item.id)}>
                             Delete
                           </button>
                         </div>
@@ -439,36 +400,24 @@ function Budgets() {
                       </div>
 
                       <div className="budget-item-bottom">
-                        <span>
-                          {Math.round(percentage)}% used
-                        </span>
+                        <span>{Math.round(percentage)}% used</span>
 
-                        <span
-                          className={
-                            overBudget ? "budget-warning" : ""
-                          }
-                        >
+                        <span className={overBudget ? "budget-warning" : ""}>
                           {overBudget
                             ? `${formatCurrency(
-                                Number(item.spent) -
-                                  Number(item.limit)
+                                Number(item.spent) - Number(item.limit),
                               )} over budget`
                             : `${formatCurrency(
-                                Number(item.limit) -
-                                  Number(item.spent)
+                                Number(item.limit) - Number(item.spent),
                               )} left`}
                         </span>
                       </div>
-
                     </div>
                   );
                 })}
-
               </div>
             )}
-
           </div>
-
         </section>
       </main>
     </div>

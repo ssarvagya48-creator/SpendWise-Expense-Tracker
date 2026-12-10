@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import "./SavingsGoals.css";
 
-const API_URL = "http://localhost:5000/api/goals";
+const API_URL =
+  "http://localhost:5000/api/goals";
 
 // Get authentication token
 const getAuthToken = () =>
@@ -47,9 +48,7 @@ function SavingsGoals() {
         ...goal,
         target: Number(goal.target),
         saved: Number(goal.saved),
-        deadline: goal.deadline
-          ? String(goal.deadline).slice(0, 10)
-          : "",
+        deadline: goal.deadline ? String(goal.deadline).slice(0, 10) : "",
       }));
 
       setGoals(formattedGoals);
@@ -67,15 +66,9 @@ function SavingsGoals() {
   }, []);
 
   // Calculate summary
-  const totalTarget = goals.reduce(
-    (sum, goal) => sum + Number(goal.target),
-    0
-  );
+  const totalTarget = goals.reduce((sum, goal) => sum + Number(goal.target), 0);
 
-  const totalSaved = goals.reduce(
-    (sum, goal) => sum + Number(goal.saved),
-    0
-  );
+  const totalSaved = goals.reduce((sum, goal) => sum + Number(goal.saved), 0);
 
   const currency = (amount) =>
     new Intl.NumberFormat("en-IN", {
@@ -107,11 +100,7 @@ function SavingsGoals() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (
-      !form.name.trim() ||
-      form.target === "" ||
-      form.saved === ""
-    ) {
+    if (!form.name.trim() || form.target === "" || form.saved === "") {
       alert("Please fill all required fields.");
       return;
     }
@@ -143,9 +132,7 @@ function SavingsGoals() {
       }
 
       const response = await fetch(
-        editingId !== null
-          ? `${API_URL}/${editingId}`
-          : API_URL,
+        editingId !== null ? `${API_URL}/${editingId}` : API_URL,
         {
           method: editingId !== null ? "PUT" : "POST",
           headers: {
@@ -153,7 +140,7 @@ function SavingsGoals() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify(goalData),
-        }
+        },
       );
 
       const result = await response.json();
@@ -165,7 +152,7 @@ function SavingsGoals() {
       alert(
         editingId !== null
           ? "Savings goal updated successfully!"
-          : "Savings goal added successfully!"
+          : "Savings goal added successfully!",
       );
 
       resetForm();
@@ -231,12 +218,9 @@ function SavingsGoals() {
 
   return (
     <div className="savings-page">
-
       {/* Sidebar */}
       <div
-        className={`sidebar-container ${
-          sidebarOpen ? "sidebar-visible" : ""
-        }`}
+        className={`sidebar-container ${sidebarOpen ? "sidebar-visible" : ""}`}
       >
         <Sidebar />
       </div>
@@ -249,7 +233,6 @@ function SavingsGoals() {
       )}
 
       <main className="savings-main">
-
         {/* Header */}
         <header className="savings-header">
           <button
@@ -272,7 +255,6 @@ function SavingsGoals() {
 
         {/* Summary */}
         <section className="savings-summary">
-
           <div className="savings-summary-card">
             <span>Total Goals</span>
             <h2>{goals.length}</h2>
@@ -287,22 +269,17 @@ function SavingsGoals() {
             <span>Total Saved</span>
             <h2>{currency(totalSaved)}</h2>
           </div>
-
         </section>
 
         {/* Main Content */}
         <section className="savings-content">
-
           {/* Goal Form */}
           <div className="savings-form-card">
-            <h2>
-              {editingId !== null ? "Edit Goal" : "Create a Goal"}
-            </h2>
+            <h2>{editingId !== null ? "Edit Goal" : "Create a Goal"}</h2>
 
             <p>What are you saving money for?</p>
 
             <form onSubmit={handleSubmit}>
-
               <label>Goal Name</label>
 
               <input
@@ -353,8 +330,8 @@ function SavingsGoals() {
                 {saving
                   ? "Please wait..."
                   : editingId !== null
-                  ? "Update Goal"
-                  : "Add Goal"}
+                    ? "Update Goal"
+                    : "Add Goal"}
               </button>
 
               {editingId !== null && (
@@ -366,19 +343,15 @@ function SavingsGoals() {
                   Cancel Edit
                 </button>
               )}
-
             </form>
           </div>
 
           {/* Goals List */}
           <div className="savings-list-card">
-
             <div className="savings-list-heading">
               <div>
                 <h2>Your Goals</h2>
-                <p>
-                  Keep moving towards your financial targets.
-                </p>
+                <p>Keep moving towards your financial targets.</p>
               </div>
 
               <span>{goals.length} goals</span>
@@ -394,32 +367,23 @@ function SavingsGoals() {
 
                 <h3>No savings goals yet</h3>
 
-                <p>
-                  Create your first goal and start planning ahead.
-                </p>
+                <p>Create your first goal and start planning ahead.</p>
               </div>
             ) : (
               <div className="savings-goal-list">
-
                 {goals.map((goal) => {
                   const percentage =
                     Number(goal.target) > 0
                       ? Math.min(
-                          (Number(goal.saved) /
-                            Number(goal.target)) * 100,
-                          100
+                          (Number(goal.saved) / Number(goal.target)) * 100,
+                          100,
                         )
                       : 0;
 
-                  const completed =
-                    Number(goal.saved) >= Number(goal.target);
+                  const completed = Number(goal.saved) >= Number(goal.target);
 
                   return (
-                    <article
-                      className="savings-goal-item"
-                      key={goal.id}
-                    >
-
+                    <article className="savings-goal-item" key={goal.id}>
                       <div className="savings-goal-top">
                         <div>
                           <h3>{goal.name}</h3>
@@ -431,9 +395,7 @@ function SavingsGoals() {
                         </div>
 
                         <div className="savings-goal-actions">
-                          <button onClick={() => handleEdit(goal)}>
-                            Edit
-                          </button>
+                          <button onClick={() => handleEdit(goal)}>Edit</button>
 
                           <button onClick={() => handleDelete(goal.id)}>
                             Delete
@@ -451,16 +413,13 @@ function SavingsGoals() {
                       </div>
 
                       <div className="savings-goal-bottom">
-                        <span>
-                          {Math.round(percentage)}% completed
-                        </span>
+                        <span>{Math.round(percentage)}% completed</span>
 
                         <span>
                           {completed
                             ? "Goal reached!"
                             : `${currency(
-                                Number(goal.target) -
-                                  Number(goal.saved)
+                                Number(goal.target) - Number(goal.saved),
                               )} remaining`}
                         </span>
                       </div>
@@ -470,16 +429,12 @@ function SavingsGoals() {
                           Target date: {goal.deadline}
                         </p>
                       )}
-
                     </article>
                   );
                 })}
-
               </div>
             )}
-
           </div>
-
         </section>
       </main>
     </div>

@@ -3,13 +3,11 @@ import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import "./Settings.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL =
+  "http://localhost:5000";
 
 function getToken() {
-  return (
-    localStorage.getItem("token") ||
-    sessionStorage.getItem("token")
-  );
+  return localStorage.getItem("token") || sessionStorage.getItem("token");
 }
 
 function getStoredUser() {
@@ -265,12 +263,18 @@ function Settings() {
     }
 
     if (passwords.newPassword.length < 8) {
-      showMessage("error", "New password minimum 8 characters ka hona chahiye.");
+      showMessage(
+        "error",
+        "New password minimum 8 characters ka hona chahiye.",
+      );
       return;
     }
 
     if (passwords.newPassword !== passwords.confirmPassword) {
-      showMessage("error", "New password aur confirm password match nahi kar rahe.");
+      showMessage(
+        "error",
+        "New password aur confirm password match nahi kar rahe.",
+      );
       return;
     }
 
@@ -353,16 +357,13 @@ function Settings() {
 
       <main className="settings-main">
         <div className="settings-container">
-
           <header className="settings-header">
             <button
               type="button"
               className="settings-sidebar-toggle"
               onClick={() => setSidebarOpen((previous) => !previous)}
               aria-label={
-                sidebarOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
+                sidebarOpen ? "Close navigation menu" : "Open navigation menu"
               }
             >
               {sidebarOpen ? "✕" : "☰"}
@@ -371,9 +372,7 @@ function Settings() {
             <div>
               <span className="settings-eyebrow">ACCOUNT CONTROL</span>
               <h1>Settings</h1>
-              <p>
-                Manage your profile, security and application preferences.
-              </p>
+              <p>Manage your profile, security and application preferences.</p>
             </div>
 
             <div className="settings-header-icon">⚙</div>
@@ -441,9 +440,7 @@ function Settings() {
               <div className="settings-icon">🌐</div>
               <div>
                 <h2>General Preferences</h2>
-                <p>
-                  Customize how SpendWise looks and displays information.
-                </p>
+                <p>Customize how SpendWise looks and displays information.</p>
               </div>
             </div>
 
@@ -508,9 +505,7 @@ function Settings() {
               <div className="settings-icon">🔔</div>
               <div>
                 <h2>Notifications</h2>
-                <p>
-                  Choose which application notifications you prefer.
-                </p>
+                <p>Choose which application notifications you prefer.</p>
               </div>
             </div>
 
@@ -519,9 +514,7 @@ function Settings() {
                 <label className="settings-toggle-row">
                   <div>
                     <strong>General Notifications</strong>
-                    <span>
-                      Receive important application notifications.
-                    </span>
+                    <span>Receive important application notifications.</span>
                   </div>
                   <input
                     type="checkbox"
@@ -549,9 +542,7 @@ function Settings() {
                 <label className="settings-toggle-row">
                   <div>
                     <strong>Monthly Summary</strong>
-                    <span>
-                      Enable your monthly expense summary preference.
-                    </span>
+                    <span>Enable your monthly expense summary preference.</span>
                   </div>
                   <input
                     type="checkbox"
@@ -578,18 +569,14 @@ function Settings() {
               <div className="settings-icon">🔐</div>
               <div>
                 <h2>Account Security</h2>
-                <p>
-                  Keep your account secure by updating your password.
-                </p>
+                <p>Keep your account secure by updating your password.</p>
               </div>
             </div>
 
             <form onSubmit={handleChangePassword}>
               <div className="settings-form-grid">
                 <div className="settings-field settings-full-width">
-                  <label htmlFor="current-password">
-                    Current Password
-                  </label>
+                  <label htmlFor="current-password">Current Password</label>
                   <input
                     id="current-password"
                     type="password"
@@ -615,9 +602,7 @@ function Settings() {
                 </div>
 
                 <div className="settings-field">
-                  <label htmlFor="confirm-password">
-                    Confirm New Password
-                  </label>
+                  <label htmlFor="confirm-password">Confirm New Password</label>
                   <input
                     id="confirm-password"
                     type="password"
@@ -646,9 +631,7 @@ function Settings() {
               <div className="settings-icon">🚪</div>
               <div>
                 <h2>Account Management</h2>
-                <p>
-                  Sign out of your SpendWise account on this device.
-                </p>
+                <p>Sign out of your SpendWise account on this device.</p>
               </div>
             </div>
 
@@ -664,7 +647,6 @@ function Settings() {
           <footer className="settings-footer">
             SpendWise · Manage your money with confidence.
           </footer>
-
         </div>
       </main>
     </div>

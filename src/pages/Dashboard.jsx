@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import "./Dashboard.css";
 
-const API_URL = "http://localhost:5000/api/transactions";
+const API_URL =
+  "http://localhost:5000/api/transactions";
 
 // Get authentication token
 const getAuthToken = () =>
@@ -11,7 +12,7 @@ const getAuthToken = () =>
 
 function Dashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(
-    () => window.innerWidth > 600
+    () => window.innerWidth > 600,
   );
 
   const [transactions, setTransactions] = useState([]);
@@ -80,7 +81,6 @@ function Dashboard() {
 
   return (
     <div className="dashboard-page">
-
       {/* Mobile overlay */}
       {isSidebarOpen && (
         <div
@@ -100,7 +100,6 @@ function Dashboard() {
 
       {/* Main content */}
       <main className="dashboard-main">
-
         <header className="dashboard-header">
           <button
             className="dashboard-sidebar-toggle"
@@ -118,7 +117,6 @@ function Dashboard() {
 
         {/* Summary Cards */}
         <section className="dashboard-summary">
-
           <div className="dashboard-card balance-card">
             <span>Total Balance</span>
             <h2>{formatCurrency(totalBalance)}</h2>
@@ -136,15 +134,12 @@ function Dashboard() {
             <h2>{formatCurrency(totalExpenses)}</h2>
             <p>Your total spending</p>
           </div>
-
         </section>
 
         {/* Main Dashboard Content */}
         <section className="dashboard-content-grid">
-
           {/* Recent Transactions */}
           <div className="dashboard-panel">
-
             <div className="dashboard-panel-heading">
               <div>
                 <h2>Recent Transactions</h2>
@@ -163,24 +158,18 @@ function Dashboard() {
                 <div className="dashboard-empty-icon">⇄</div>
                 <h3>No transactions yet</h3>
                 <p>
-                  Your recent income and expenses will appear here
-                  after you add transactions.
+                  Your recent income and expenses will appear here after you add
+                  transactions.
                 </p>
 
-                <Link
-                  to="/transactions"
-                  className="dashboard-primary-btn"
-                >
+                <Link to="/transactions" className="dashboard-primary-btn">
                   Add Transaction
                 </Link>
               </div>
             ) : (
               <div className="dashboard-transactions-list">
                 {transactions.slice(0, 5).map((item) => (
-                  <div
-                    className="dashboard-transaction"
-                    key={item.id}
-                  >
+                  <div className="dashboard-transaction" key={item.id}>
                     <div>
                       <strong>{item.name}</strong>
                       <p>{item.category}</p>
@@ -200,19 +189,14 @@ function Dashboard() {
                 ))}
               </div>
             )}
-
           </div>
 
           {/* Quick Actions */}
           <div className="dashboard-panel dashboard-quick-panel">
-
             <h2>Quick Actions</h2>
             <p>Manage your finances easily.</p>
 
-            <Link
-              to="/transactions"
-              className="dashboard-action-link"
-            >
+            <Link to="/transactions" className="dashboard-action-link">
               <span>＋</span>
               <div>
                 <strong>Add Transaction</strong>
@@ -220,10 +204,7 @@ function Dashboard() {
               </div>
             </Link>
 
-            <Link
-              to="/budgets"
-              className="dashboard-action-link"
-            >
+            <Link to="/budgets" className="dashboard-action-link">
               <span>◫</span>
               <div>
                 <strong>Manage Budgets</strong>
@@ -231,10 +212,7 @@ function Dashboard() {
               </div>
             </Link>
 
-            <Link
-              to="/savings-goals"
-              className="dashboard-action-link"
-            >
+            <Link to="/savings-goals" className="dashboard-action-link">
               <span>◎</span>
               <div>
                 <strong>Savings Goals</strong>
@@ -242,21 +220,15 @@ function Dashboard() {
               </div>
             </Link>
 
-            <Link
-              to="/reports"
-              className="dashboard-action-link"
-            >
+            <Link to="/reports" className="dashboard-action-link">
               <span>▥</span>
               <div>
                 <strong>View Reports</strong>
                 <small>Understand your spending</small>
               </div>
             </Link>
-
           </div>
-
         </section>
-
       </main>
     </div>
   );

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import "./Reports.css";
 
-const API_URL = "http://localhost:5000/api/transactions";
+const API_URL =
+  "http://localhost:5000/api/transactions";
 
 // Get authentication token
 const getAuthToken = () =>
@@ -98,22 +99,16 @@ function Reports() {
         result[name].amount += Number(item.amount);
 
         return result;
-      }, {})
+      }, {}),
   );
 
-  const maxCategory = Math.max(
-    ...categories.map((item) => item.amount),
-    1
-  );
+  const maxCategory = Math.max(...categories.map((item) => item.amount), 1);
 
   return (
     <div className="reports-page">
-
       {/* Sidebar */}
       <div
-        className={`sidebar-container ${
-          sidebarOpen ? "sidebar-visible" : ""
-        }`}
+        className={`sidebar-container ${sidebarOpen ? "sidebar-visible" : ""}`}
       >
         <Sidebar />
       </div>
@@ -126,7 +121,6 @@ function Reports() {
       )}
 
       <main className="reports-main">
-
         {/* Header */}
         <header className="reports-header">
           <button
@@ -137,9 +131,7 @@ function Reports() {
           </button>
 
           <div>
-            <p className="reports-eyebrow">
-              YOUR FINANCIAL OVERVIEW
-            </p>
+            <p className="reports-eyebrow">YOUR FINANCIAL OVERVIEW</p>
 
             <h1>Reports</h1>
 
@@ -151,9 +143,7 @@ function Reports() {
 
         {/* Month Filter */}
         <div className="reports-filter">
-          <label htmlFor="report-month">
-            Select month
-          </label>
+          <label htmlFor="report-month">Select month</label>
 
           <select
             id="report-month"
@@ -163,9 +153,18 @@ function Reports() {
             <option value="All">All transactions</option>
 
             {[
-              "January", "February", "March", "April",
-              "May", "June", "July", "August",
-              "September", "October", "November", "December",
+              "January",
+              "February",
+              "March",
+              "April",
+              "May",
+              "June",
+              "July",
+              "August",
+              "September",
+              "October",
+              "November",
+              "December",
             ].map((name, index) => (
               <option key={name} value={String(index)}>
                 {name}
@@ -182,7 +181,6 @@ function Reports() {
           <>
             {/* Summary Cards */}
             <section className="reports-summary">
-
               <div className="reports-card">
                 <span>Total Income</span>
                 <h2>{currency(income)}</h2>
@@ -197,12 +195,10 @@ function Reports() {
                 <span>Net Savings</span>
                 <h2>{currency(balance)}</h2>
               </div>
-
             </section>
 
             {/* Reports Grid */}
             <section className="reports-grid">
-
               {/* Income vs Expenses */}
               <div className="report-panel">
                 <h2>Income vs Expenses</h2>
@@ -215,13 +211,10 @@ function Reports() {
                   <div className="report-empty">
                     <span>▥</span>
                     <h3>No report data available</h3>
-                    <p>
-                      Add transactions to see your financial report here.
-                    </p>
+                    <p>Add transactions to see your financial report here.</p>
                   </div>
                 ) : (
                   <div className="comparison-chart">
-
                     <div className="comparison-row">
                       <span>Income</span>
 
@@ -255,7 +248,6 @@ function Reports() {
 
                       <strong>{currency(expenses)}</strong>
                     </div>
-
                   </div>
                 )}
               </div>
@@ -272,18 +264,12 @@ function Reports() {
                   <div className="report-empty">
                     <span>◉</span>
                     <h3>No category data</h3>
-                    <p>
-                      Your expense categories will appear here.
-                    </p>
+                    <p>Your expense categories will appear here.</p>
                   </div>
                 ) : (
                   <div className="category-report-list">
-
                     {categories.map((item) => (
-                      <div
-                        className="category-report-item"
-                        key={item.name}
-                      >
+                      <div className="category-report-item" key={item.name}>
                         <div className="category-report-heading">
                           <span>{item.name}</span>
                           <strong>{currency(item.amount)}</strong>
@@ -293,28 +279,23 @@ function Reports() {
                           <div
                             className="comparison-fill category-fill"
                             style={{
-                              width: `${
-                                (item.amount / maxCategory) * 100
-                              }%`,
+                              width: `${(item.amount / maxCategory) * 100}%`,
                             }}
                           />
                         </div>
                       </div>
                     ))}
-
                   </div>
                 )}
               </div>
-
             </section>
 
             <div className="reports-note">
-              <strong>Note:</strong> Reports are generated using your
-              saved transaction data.
+              <strong>Note:</strong> Reports are generated using your saved
+              transaction data.
             </div>
           </>
         )}
-
       </main>
     </div>
   );
